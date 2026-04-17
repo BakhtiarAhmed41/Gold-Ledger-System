@@ -1,0 +1,74 @@
+{
+  "name": "gold-ledger",
+  "version": "1.0.0",
+  "description": "Gold Testing Lab Ledger Management System",
+  "main": "dist-electron/main.js",
+  "private": true,
+  "author": "",
+  "scripts": {
+    "start": "node -e \"require('child_process').spawn(require('path').join(__dirname,'..','..','Gold Ledger.exe'),[],{detached:true,stdio:'ignore'}).unref()\"",
+    "dev": "electron .",
+    "build": "vite build",
+    "pack": "node scripts/pack-asar.mjs",
+    "dist": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64",
+    "dist:dir": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64 --dir"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5",
+    "antd": "^5",
+    "dayjs": "^1",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.0",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-router-dom": "^6",
+    "sql.js": "^1",
+    "zustand": "^4"
+  },
+  "devDependencies": {
+    "@electron/asar": "^3.2.18",
+    "cross-env": "^10.1.0",
+    "electron": "^28.3.3",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.0.7"
+  },
+  "build": {
+    "appId": "com.goldledger.desktop",
+    "productName": "Gold Ledger",
+    "copyright": "Copyright © Gold Ledger",
+    "directories": {
+      "output": "release"
+    },
+    "forceCodeSigning": false,
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/sql.js/dist/*.wasm"
+    ],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

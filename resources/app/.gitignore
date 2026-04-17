@@ -1,0 +1,3 @@
+release/
+.vite-build/
+*.log
